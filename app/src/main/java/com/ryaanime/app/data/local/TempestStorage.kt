@@ -46,18 +46,8 @@ class TempestStorage(context: Context) {
     var serverUrl: String
         get() = prefs.getString("server_url", "http://191.222.39.226:30001/") ?: "http://191.222.39.226:30001/"
         set(value) = prefs.edit().putString("server_url", value).apply()
-
-    fun getUsername(): String = username
-    fun getAvatarUri(): String = avatarUri
-    fun getActiveTitle(): String = activeTitle
     fun getExp(): Int = totalExp
-    fun getActiveBorderId(): String = activeBorderId
     fun getActiveCommentBgId(): String = activeBgId
-
-    fun setActiveBorderId(borderId: String) {
-        activeBorderId = borderId
-    }
-
     fun setActiveCommentBgId(bgId: String) {
         activeBgId = bgId
     }

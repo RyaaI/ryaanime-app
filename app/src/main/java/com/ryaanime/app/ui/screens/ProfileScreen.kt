@@ -59,16 +59,16 @@ fun ProfileScreen(
 ) {
     val context = LocalContext.current
 
-    var usernameInput by remember { mutableStateOf(storage.getUsername()) }
-    var avatarUri by remember { mutableStateOf(storage.getAvatarUri()) }
-    var selectedTitle by remember { mutableStateOf(storage.getActiveTitle()) }
+    var usernameInput by remember { mutableStateOf(storage.username) }
+    var avatarUri by remember { mutableStateOf(storage.avatarUri) }
+    var selectedTitle by remember { mutableStateOf(storage.activeTitle) }
 
     val exp = remember { storage.getExp() }
     val level = remember(exp) { TempestGamification.calculateLevel(exp) }
     val availableTitles = remember(level) {
         TempestGamification.availableTitlesForUser(storage, level)
     }
-    val activeBorderId = remember { storage.getActiveBorderId() }
+    val activeBorderId = remember { storage.activeBorderId }
 
     val mediaPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()

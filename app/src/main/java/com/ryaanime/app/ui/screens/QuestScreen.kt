@@ -55,7 +55,7 @@ fun QuestScreen(storage: TempestStorage) {
     val context = LocalContext.current
     var subTab by remember { mutableIntStateOf(0) }
     var refreshTick by remember { mutableIntStateOf(0) }
-    var activeBorderId by remember(refreshTick) { mutableStateOf(storage.getActiveBorderId()) }
+    var activeBorderId by remember(refreshTick) { mutableStateOf(storage.activeBorderId) }
     var activeBgId by remember(refreshTick) { mutableStateOf(storage.getActiveCommentBgId()) }
 
     val completedEpisodes = remember(refreshTick) { storage.getCompletedEpisodeCount() }
@@ -226,7 +226,7 @@ fun QuestScreen(storage: TempestStorage) {
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             TempestAvatarWithBorder(
-                                avatarUri = storage.getAvatarUri(),
+                                avatarUri = storage.avatarUri,
                                 borderId = borderItem.id,
                                 size = 56.dp,
                                 allowGalleryPick = false,

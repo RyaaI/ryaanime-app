@@ -257,7 +257,7 @@ fun QuestScreen(storage: TempestStorage) {
                             } else {
                                 Button(
                                     onClick = {
-                                        storage.setActiveBorderId(borderItem.id)
+                                        storage.activeBorderId = borderItem.id
                                         refreshTick += 1
                                         Toast.makeText(
                                             context,

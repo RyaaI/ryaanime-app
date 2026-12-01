@@ -1,5 +1,9 @@
 package com.ryaanime.app.ui.screens
 
+import com.ryaanime.app.gamification.unlockHint
+import com.ryaanime.app.gamification.requirementDesc
+import com.ryaanime.app.gamification.title
+import com.ryaanime.app.gamification.QuestTier
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background

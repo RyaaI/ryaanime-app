@@ -1,5 +1,6 @@
 package com.ryaanime.app.ui.screens
 
+import com.ryaanime.app.data.model.episodeLabel
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable

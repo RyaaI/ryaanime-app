@@ -1,5 +1,7 @@
 package com.ryaanime.app.ui.screens
 
+import com.ryaanime.app.data.model.message
+import com.ryaanime.app.data.model.commentBgId
 import android.app.Activity
 import android.app.DownloadManager
 import android.content.Context

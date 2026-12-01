@@ -139,7 +139,7 @@ fun QuestScreen(storage: TempestStorage) {
                                     text = "[${quest.tier}] ${quest.title}",
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.Bold,
-                                    color = if (quest.tier == "EXTREME") OctagramGold else RimuruSlimeCyan,
+                                    color = if (quest.tier == QuestTier.EXTREME) OctagramGold else RimuruSlimeCyan,
                                     modifier = Modifier.weight(1f)
                                 )
                                 Text(

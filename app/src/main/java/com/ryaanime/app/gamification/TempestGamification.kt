@@ -271,3 +271,43 @@ object TempestGamification {
         return true
     }
 }
+
+val TempestQuest.title: String
+    get() = name
+
+val TempestQuest.requirementDesc: String
+    get() = description
+
+val CosmeticItem.unlockHint: String
+    get() = requirementText
+
+fun TempestGamification.claimQuestReward(storage: TempestStorage, quest: TempestQuest): Boolean {
+    return ExpTracker(storage).claimQuestReward(quest)
+}
+
+fun TempestGamification.allCommentBackgrounds(): List<CosmeticItem> {
+    val items = mutableListOf<CosmeticItem>()
+    items.add(CosmeticItem("bg_default", "BG Tempest Default", "Bawaan Awal"))
+    allQuests().forEach { items.add(CosmeticItem(it.bgId, it.bgName, "Quest: ${it.name}")) }
+    secretCodes.values.forEach { items.add(CosmeticItem(it.bgId, it.bgName, "Kode Rahasia: ${it.code}")) }
+    return items.distinctBy { it.id }
+}
+
+fun TempestGamification.isBorderUnlocked(storage: TempestStorage, borderId: String): Boolean {
+    val lvl = calculateLevel(storage.totalExp)
+    val claimed = storage.getClaimedQuests()
+    val codes = storage.getUnlockedCodes()
+    if (rankMilestones.any { it.borderId == borderId && lvl >= it.minLevel }) return true
+    if (allQuests().any { it.borderId == borderId && claimed.contains(it.id) }) return true
+    if (secretCodes.values.any { it.borderId == borderId && codes.contains(it.code.lowercase()) }) return true
+    return borderId == "border_lvl_1"
+}
+
+fun TempestGamification.isCommentBgUnlocked(storage: TempestStorage, bgId: String): Boolean {
+    if (bgId == "bg_default") return true
+    val claimed = storage.getClaimedQuests()
+    val codes = storage.getUnlockedCodes()
+    if (allQuests().any { it.bgId == bgId && claimed.contains(it.id) }) return true
+    if (secretCodes.values.any { it.bgId == bgId && codes.contains(it.code.lowercase()) }) return true
+    return false
+}

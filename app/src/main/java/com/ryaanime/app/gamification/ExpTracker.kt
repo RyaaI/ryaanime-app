@@ -53,4 +53,35 @@ class ExpTracker(private val storage: TempestStorage) {
         storage.totalExp += quest.expReward
         return true
     }
+
+    companion object {
+        fun calculateLevelInfo(totalExp: Int): LevelInfo {
+            val lvl = TempestGamification.calculateLevel(totalExp)
+            val startExp = TempestGamification.expForLevel(lvl)
+            val nextExp = TempestGamification.expForLevel((lvl + 1).coerceAtMost(70))
+            val currentInLevel = (totalExp - startExp).coerceAtLeast(0)
+            val span = (nextExp - startExp).coerceAtLeast(250)
+            val progress = TempestGamification.levelProgress(totalExp)
+            return LevelInfo(lvl, currentInLevel, span, progress)
+        }
+
+        fun claimEpisodeExpOnce(storage: TempestStorage, animeSlug: String, episodeLabel: String): Int {
+            val epNum = episodeLabel.filter { it.isDigit() }.toIntOrNull() ?: 1
+            return ExpTracker(storage).evaluateAndClaimEpisodeExp(
+                slug = animeSlug,
+                episode = epNum,
+                positionMs = 1L,
+                durationMs = 1L,
+                activeWatchSeconds = TempestGamification.ACTIVE_WATCH_EXP_SECONDS,
+                isEnded = true
+            )
+        }
+    }
 }
+
+data class LevelInfo(
+    val level: Int,
+    val currentLevelExp: Int,
+    val nextLevelExp: Int,
+    val progressFraction: Float
+)

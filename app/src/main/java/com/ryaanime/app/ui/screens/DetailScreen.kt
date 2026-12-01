@@ -95,7 +95,7 @@ fun DetailScreen(
         errorMessage = null
         ApiClient.updateBaseUrl(storage.serverUrl)
         runCatching {
-            val response = ApiClient.api.getAnimeDetail(slug)
+            val response = ApiClient.api.getDetail(slug)
             val data = response.data
             if (!response.status || data == null) {
                 error(response.message ?: "Gagal memuat detail anime.")

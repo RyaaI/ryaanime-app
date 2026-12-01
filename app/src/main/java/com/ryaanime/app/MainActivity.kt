@@ -85,7 +85,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun RyaanimeRootApp(storage: TempestStorage) {
-    var isLoggedIn by remember { mutableStateOf(storage.isLoggedIn()) }
+    var isLoggedIn by remember { mutableStateOf(storage.isLoggedIn) }
     var activeTab by remember { mutableStateOf(MainTab.HOME) }
     var detailRoute by remember { mutableStateOf<DetailRouteState?>(null) }
     var playerRoute by remember { mutableStateOf<PlayerRouteState?>(null) }
@@ -138,7 +138,7 @@ private fun RyaanimeRootApp(storage: TempestStorage) {
                 initialPoster = currentDetail.poster,
                 storage = storage,
                 onBack = { detailRoute = null },
-                onPlayEpisode = { epLabel, playUrl, quality, server, episodes ->
+                onOpenPlayer = { _, _, epLabel: String, playUrl: String, quality: String, server: String ->
                     playerRoute = PlayerRouteState(
                         slug = currentDetail.slug,
                         animeTitle = currentDetail.title,
@@ -146,7 +146,7 @@ private fun RyaanimeRootApp(storage: TempestStorage) {
                         playUrl = playUrl,
                         quality = quality,
                         server = server,
-                        episodes = episodes
+                        episodes = emptyList()
                     )
                 }
             )

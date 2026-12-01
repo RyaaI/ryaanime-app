@@ -209,4 +209,27 @@ class TempestStorage(context: Context) {
     fun logout() {
         prefs.edit().putBoolean("is_logged_in", false).apply()
     }
+
+    fun addComment(episodeKey: String, message: String) {
+        val parts = episodeKey.split("|", limit = 2)
+        val slugPart = parts.firstOrNull().orEmpty()
+        val epNumber = parts.getOrNull(1)?.filter { it.isDigit() }?.toIntOrNull() ?: 1
+        val current = getComments().toMutableList()
+        current.add(
+            0,
+            TempestComment(
+                id = "${System.currentTimeMillis()}_${current.size}",
+                animeSlug = slugPart,
+                episode = epNumber,
+                username = username,
+                avatarUri = avatarUri,
+                title = activeTitle,
+                borderId = activeBorderId,
+                bgId = activeBgId,
+                text = message,
+                timestamp = System.currentTimeMillis()
+            )
+        )
+        prefs.edit().putString("comments_json", gson.toJson(current)).apply()
+    }
 }

@@ -102,8 +102,8 @@ fun HomeScreen(
         runCatching {
             val response = when {
                 trimmed.isNotEmpty() -> ApiClient.api.searchAnime(trimmed)
-                selectedGenreSlug.isNotBlank() -> ApiClient.api.getAnimeByGenre(selectedGenreSlug)
-                else -> ApiClient.api.getHomeAnime()
+                selectedGenreSlug.isNotBlank() -> ApiClient.api.getByGenre(selectedGenreSlug)
+                else -> ApiClient.api.getHome()
             }
             if (response.status) {
                 response.data.orEmpty()

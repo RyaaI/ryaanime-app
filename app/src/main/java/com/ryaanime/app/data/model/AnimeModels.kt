@@ -72,3 +72,12 @@ data class TempestComment(
     val text: String,
     val timestamp: Long
 )
+
+val WatchHistoryItem.episodeLabel: String
+    get() = "Episode $episode"
+
+val TempestComment.commentBgId: String
+    get() = bgId
+
+val TempestComment.message: String
+    get() = text
